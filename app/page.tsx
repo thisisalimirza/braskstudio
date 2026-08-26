@@ -98,7 +98,7 @@ const faqs = [
   },
   {
     q: "What's included in the price?",
-    a: "A website you're happy with. No page limits, no revision tally — we work until it's right. I can offer this because I'm selective about who I work with. I need clients who can tell me what they want and give me honest feedback. If that's you, it works exactly as advertised.",
+    a: "A website you're happy with. No page limits, no revision tally — inside the two-week window we work until it's right. I can offer that because I'm selective about who I work with and because we agree on what the site is saying before I build it. I need clients who can tell me what they want and give me honest feedback. If that's you, it works exactly as advertised. After launch, changes run through the retainer or a new scope.",
   },
   {
     q: "Two weeks — is that actually realistic?",
@@ -110,7 +110,7 @@ const faqs = [
   },
   {
     q: "What happens after launch?",
-    a: "The site is yours. I can hand over the keys completely, or stay on with a retainer at $400/month for updates and edits. Most clients do a month or two while things settle, then drop off as needed.",
+    a: "The site is yours. I can hand over the keys completely, or stay on with a retainer at $600/month for updates and edits. Most clients do a month or two while things settle, then drop off as needed.",
   },
   {
     q: "How does payment work?",
@@ -280,6 +280,26 @@ export default function Home() {
           <p className="text-[11px] text-[#9ca3af] uppercase tracking-[0.18em] mb-8">
             work
           </p>
+
+          {/* Reach of the work itself — client-verifiable, no borrowed logos */}
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#e7e5e4] border border-[#e7e5e4] rounded-lg overflow-hidden mb-12">
+            {[
+              { v: "40+", l: "Medical schools using client work" },
+              { v: "5,000", l: "Members on a platform I rebuilt" },
+              { v: "1,000+", l: "Event attendees seated" },
+              { v: "33", l: "Episodes published on a site I built" },
+            ].map(({ v, l }) => (
+              <div key={l} className="bg-[#fafaf9] px-5 py-5">
+                <dt className="text-2xl font-bold tracking-tight text-[#111110] tabular-nums">
+                  {v}
+                </dt>
+                <dd className="text-[11px] text-[#6b7280] leading-snug mt-1.5">
+                  {l}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
             {projects.map((project) => (
               <ProjectCard key={project.name} project={project} />
@@ -341,16 +361,49 @@ export default function Home() {
                   fine and a site that does something.
                 </p>
               </div>
-              <div className="sm:pt-9 space-y-4">
-                <p className="text-[#374151] leading-relaxed font-light">
-                  Builds start at $2,000 and are quoted from what the
-                  positioning turns up — no tiers, no packages. Retainers from
-                  $400/month. Rush delivery available. Two weeks from kickoff
-                  to launch.
-                </p>
-                <p className="text-xs text-[#6b7280] leading-relaxed">
+              <div className="sm:pt-9">
+                <dl className="divide-y divide-[#e4e2df]">
+                  {[
+                    {
+                      t: "Positioning sprint",
+                      p: "$2,000",
+                      d: "One week. Messaging, page structure, and the one thing your homepage has to show. Credited toward the build.",
+                    },
+                    {
+                      t: "Build",
+                      p: "From $6,000",
+                      d: "Two weeks from kickoff to launch, quoted from what the positioning turns up. No tiers, no packages.",
+                    },
+                    {
+                      t: "Brand and platform",
+                      p: "From $12,000",
+                      d: "Identity, site, and the infrastructure behind it — for organizations, not just landing pages.",
+                    },
+                    {
+                      t: "Retainer",
+                      p: "$600/month",
+                      d: "Optional after launch, for edits and updates. Rush delivery adds 40%.",
+                    },
+                  ].map(({ t, p, d }) => (
+                    <div key={t} className="py-4 first:pt-0 last:pb-0">
+                      <div className="flex items-baseline justify-between gap-4 mb-1">
+                        <span className="text-sm font-semibold text-[#111110]">
+                          {t}
+                        </span>
+                        <span className="text-sm font-semibold text-[#111110] tabular-nums whitespace-nowrap">
+                          {p}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#6b7280] leading-relaxed">
+                        {d}
+                      </p>
+                    </div>
+                  ))}
+                </dl>
+                <p className="text-xs text-[#6b7280] leading-relaxed mt-5 pt-5 border-t border-[#e4e2df]">
                   No hidden fees. Scope and price are set before we start, and
-                  there&apos;s a real launch date you can plan around.
+                  there&apos;s a real launch date you can plan around. Not ready
+                  for a build? A written teardown of your current page is $500.
                 </p>
               </div>
             </div>
@@ -451,8 +504,9 @@ export default function Home() {
                 contact
               </p>
               <p className="text-xl sm:text-2xl font-bold tracking-tight mb-6 text-[#111110] leading-snug">
-                Building something in healthcare, or just need to ship in two
-                weeks? Get in touch.
+                Building something and the site doesn&apos;t show it yet? Tell
+                me about it — or ask for fifteen minutes and we&apos;ll talk it
+                through.
               </p>
               <p className="text-[#6b7280] text-sm leading-relaxed">
                 Or email directly:
