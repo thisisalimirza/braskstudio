@@ -105,8 +105,8 @@ const faqs = [
     a: "Yes, if you show up. The timeline depends on you getting content to me in week 1. If there are delays on your end, the timeline shifts. I'll tell you exactly what I need and when.",
   },
   {
-    q: "I'm not in healthcare. Can you still help?",
-    a: "Yes. Healthcare is where I have the deepest background, but the skills transfer. If you're in professional services, early-stage SaaS, or something adjacent, reach out and we'll figure out if there's a fit.",
+    q: "I'm not in medicine. Can you still help?",
+    a: "Yes. Medicine is where I have the deepest background, and it's most of who I work with — but the method isn't specific to it. Byline and SuperTasks in the work above are both outside healthcare. If you've built something and the site doesn't show it yet, reach out and we'll figure out if there's a fit.",
   },
   {
     q: "What happens after launch?",
@@ -262,8 +262,8 @@ export default function Home() {
           Websites that make you look as good as you actually are.
         </h1>
         <p className="mt-6 sm:mt-8 text-base sm:text-lg text-[#6b7280] max-w-xl leading-relaxed font-light">
-          We build clean, fast marketing sites for healthcare companies and
-          early-stage startups. Two weeks, flat rate.
+          For doctors and med students building something outside the clinic —
+          an app, a platform, a community, a show. Two weeks, flat rate.
         </p>
         <a
           href="#contact"
