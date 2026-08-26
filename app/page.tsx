@@ -12,10 +12,11 @@ const projects = [
     name: "Rounds",
     description:
       "Clinical reasoning platform used by 40+ medical schools across the US. Built for the workflows real clinicians actually use.",
-    url: "https://getrounds.app",
+    url: "/work/rounds",
     label: "Healthcare SaaS",
     image: "/portfolio/rounds.jpeg",
     color: "#1E3A5C",
+    internal: true,
   },
   {
     name: "Sitr",
