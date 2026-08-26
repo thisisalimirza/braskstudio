@@ -68,15 +68,21 @@ const projects = [
 const steps = [
   {
     week: "Week 1",
-    description: "You send content. I build the architecture and design.",
+    title: "Content in, build starts",
+    description:
+      "You send content. I build the architecture and design the pages.",
   },
   {
     week: "Week 2",
-    description: "We refine, test, and launch. Guaranteed.",
+    title: "Refine, test, launch",
+    description:
+      "We review together, make revisions, and go live. Guaranteed.",
   },
   {
     week: "Ongoing",
-    description: "Optional retainer for edits and updates.",
+    title: "Edits and updates",
+    description:
+      "Optional retainer if you want changes handled after launch.",
   },
 ];
 
@@ -86,7 +92,7 @@ const faqs = [
     a: "Content mostly. Copy, brand assets, photos. But if you don't have what you need, I can come shoot it — labor and equipment are on me. If you're in another city, I'd need travel covered. One thing to know: if we're shooting content together, the two-week timeline goes out the window. We'd set a new one.",
   },
   {
-    q: "What's included in the $3,500?",
+    q: "What's included in the price?",
     a: "A website you're happy with. No page limits, no revision tally — we work until it's right. I can offer this because I'm selective about who I work with. I need clients who can tell me what they want and give me honest feedback. If that's you, it works exactly as advertised.",
   },
   {
@@ -286,48 +292,56 @@ export default function Home() {
           <p className="text-[11px] text-[#9ca3af] uppercase tracking-[0.18em] mb-10">
             how it works
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-12">
             {steps.map((step, i) => (
-              <div key={step.week}>
-                <div className="flex items-center gap-3 mb-3">
+              <div key={step.week} className="border-t border-[#e7e5e4] pt-5">
+                <div className="flex items-center gap-2.5 mb-3">
                   <span
                     className="w-5 h-5 rounded-full text-white text-[10px] flex items-center justify-center font-semibold flex-shrink-0"
                     style={{ backgroundColor: NAVY }}
                   >
                     {i + 1}
                   </span>
-                  <span
-                    className="text-xs font-semibold tracking-wide"
-                    style={{ color: NAVY }}
-                  >
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-[#9ca3af]">
                     {step.week}
                   </span>
                 </div>
+                <p
+                  className="text-base font-semibold tracking-tight mb-2"
+                  style={{ color: NAVY }}
+                >
+                  {step.title}
+                </p>
                 <p className="text-[#374151] leading-relaxed text-sm">
                   {step.description}
                 </p>
               </div>
             ))}
           </div>
-          <p className="text-xs text-[#6b7280] border-t border-[#e7e5e4] pt-6 leading-relaxed">
-            No hidden fees. Scope is set before we start. There&apos;s a real
-            launch date you can plan around.
-          </p>
 
-          {/* Pricing — folded in */}
-          <div className="mt-12 pt-12 border-t border-[#e7e5e4] grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-16 items-start">
-            <div>
-              <p className="text-[11px] text-[#9ca3af] uppercase tracking-[0.18em] mb-5">
-                pricing
-              </p>
-              <p className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111110]">
-                Projects start at $3,500.
-              </p>
+          {/* Pricing */}
+          <div className="mt-14 rounded-lg bg-[#f2f1ef] p-8 sm:p-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-16 items-start">
+              <div>
+                <p className="text-[11px] text-[#9ca3af] uppercase tracking-[0.18em] mb-5">
+                  pricing
+                </p>
+                <p className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111110]">
+                  Projects start at $2,000.
+                </p>
+              </div>
+              <div className="sm:pt-9 space-y-4">
+                <p className="text-[#374151] leading-relaxed font-light">
+                  From there it&apos;s scoped to what you actually need — no
+                  tiers, no packages. Retainers from $400/month. Rush delivery
+                  available. Two weeks from kickoff to launch.
+                </p>
+                <p className="text-xs text-[#6b7280] leading-relaxed">
+                  No hidden fees. Scope and price are set before we start, and
+                  there&apos;s a real launch date you can plan around.
+                </p>
+              </div>
             </div>
-            <p className="text-[#374151] leading-relaxed sm:pt-9 font-light">
-              Retainers from $400/month. Rush delivery available. One price,
-              one scope, two weeks from kickoff to launch. No tiers.
-            </p>
           </div>
         </div>
       </section>
