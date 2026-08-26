@@ -15,6 +15,7 @@ const projects = [
     url: "https://getrounds.app",
     label: "Healthcare SaaS",
     image: "/portfolio/rounds.jpeg",
+    color: "#1E3A5C",
   },
   {
     name: "Sitr",
@@ -23,6 +24,7 @@ const projects = [
     url: "https://usesitr.com",
     label: "Healthcare SaaS",
     image: "/portfolio/sitr.jpeg",
+    color: "#14403C",
   },
   {
     name: "Medical Innovation Podcast",
@@ -31,6 +33,7 @@ const projects = [
     url: "https://medicalinnovationpod.com/",
     label: "Media",
     image: "/portfolio/medicalinnovationpodcast.png",
+    color: "#452520",
   },
   {
     name: "MD+",
@@ -39,6 +42,7 @@ const projects = [
     url: "/work/mdplus",
     label: "Healthcare Community",
     image: "/portfolio/mdplus.png",
+    color: "#12331F",
     internal: true,
   },
   {
@@ -48,6 +52,7 @@ const projects = [
     url: "https://bylineblogs.com/",
     label: "SaaS",
     image: "/portfolio/byline.jpeg",
+    color: "#2B2521",
   },
   {
     name: "Supertasks",
@@ -56,6 +61,7 @@ const projects = [
     url: "https://supertasks-app.vercel.app/",
     label: "Productivity",
     image: "/portfolio/Supertasks.png",
+    color: "#241B2B",
   },
 ];
 
@@ -108,33 +114,39 @@ type ProjectCardProps = {
 function ProjectCard({ project }: ProjectCardProps) {
   const inner = (
     <>
-      <div className="relative aspect-[16/9] overflow-hidden bg-[#f3f2f1]">
+      <div
+        className="relative aspect-[16/10] rounded-lg overflow-hidden"
+        style={{ backgroundColor: project.color }}
+      >
         <Image
           src={project.image}
           alt={project.name}
           fill
-          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-          sizes="(max-width: 640px) 100vw, 50vw"
+          className="object-cover object-top opacity-0 scale-[1.02] transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-100"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+        <p className="absolute bottom-0 left-0 right-0 p-5 pr-10 text-white text-xl sm:text-2xl font-bold tracking-tight leading-[1.15]">
+          {project.name}
+        </p>
       </div>
-      <div className="px-4 py-3.5">
-        <div className="flex items-center justify-between mb-1.5">
+      <div className="px-1 pt-4">
+        <div className="flex items-center justify-between gap-3 mb-1.5">
           <p className="text-sm font-semibold text-[#111110]">{project.name}</p>
-          <span className="text-[11px] text-[#9ca3af] border border-[#e7e5e4] px-2 py-0.5 rounded-full whitespace-nowrap">
+          <span className="text-[11px] text-[#6b7280] bg-[#f0efed] px-2.5 py-1 rounded-full whitespace-nowrap">
             {project.label}
           </span>
         </div>
-        <p className="text-[13px] text-[#6b7280] leading-relaxed">{project.description}</p>
+        <p className="text-[13px] text-[#6b7280] leading-relaxed">
+          {project.description}
+        </p>
       </div>
     </>
   );
 
   if ("internal" in project && project.internal) {
     return (
-      <Link
-        href={project.url}
-        className="group block border border-[#e7e5e4] rounded-lg overflow-hidden hover:border-[#d1cfcd] transition-colors"
-      >
+      <Link href={project.url} className="group block">
         {inner}
       </Link>
     );
@@ -145,7 +157,7 @@ function ProjectCard({ project }: ProjectCardProps) {
       href={project.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block border border-[#e7e5e4] rounded-lg overflow-hidden hover:border-[#d1cfcd] transition-colors"
+      className="group block"
     >
       {inner}
     </a>
@@ -249,7 +261,7 @@ export default function Home() {
           <p className="text-[11px] text-[#9ca3af] uppercase tracking-[0.18em] mb-8">
             work
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
             {projects.map((project) => (
               <ProjectCard key={project.name} project={project} />
             ))}
