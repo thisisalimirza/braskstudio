@@ -73,9 +73,9 @@ const projects = [
 const steps = [
   {
     week: "Week 1",
-    title: "Content in, build starts",
+    title: "Positioning, then build",
     description:
-      "You send content. I build the architecture and design the pages.",
+      "First we settle what the site is actually saying and the one thing the homepage has to show. Then content comes in and I build.",
   },
   {
     week: "Week 2",
@@ -331,15 +331,22 @@ export default function Home() {
                 <p className="text-[11px] text-[#9ca3af] uppercase tracking-[0.18em] mb-5">
                   pricing
                 </p>
-                <p className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111110]">
-                  Projects start at $2,000.
+                <p className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111110] mb-4">
+                  Every project starts with positioning.
+                </p>
+                <p className="text-[#374151] leading-relaxed font-light">
+                  Before anything gets designed, we work out who it&apos;s for,
+                  what it&apos;s saying, and the one thing the homepage has to
+                  show. That work is the difference between a site that looks
+                  fine and a site that does something.
                 </p>
               </div>
               <div className="sm:pt-9 space-y-4">
                 <p className="text-[#374151] leading-relaxed font-light">
-                  From there it&apos;s scoped to what you actually need — no
-                  tiers, no packages. Retainers from $400/month. Rush delivery
-                  available. Two weeks from kickoff to launch.
+                  Builds start at $2,000 and are quoted from what the
+                  positioning turns up — no tiers, no packages. Retainers from
+                  $400/month. Rush delivery available. Two weeks from kickoff
+                  to launch.
                 </p>
                 <p className="text-xs text-[#6b7280] leading-relaxed">
                   No hidden fees. Scope and price are set before we start, and

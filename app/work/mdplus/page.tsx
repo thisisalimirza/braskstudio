@@ -395,8 +395,6 @@ export default function MDPlusCaseStudy() {
               <p className="text-[11px] uppercase tracking-[0.14em] text-[#9ca3af] mb-5">
                 Handover
               </p>
-              {/* TODO(ali): confirm these four — they follow from the brand kit
-                  and CMS listed above, but trim anything that wasn't delivered. */}
               <ul className="space-y-3.5">
                 {[
                   "Logo system with usage rules",

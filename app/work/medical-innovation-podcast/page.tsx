@@ -43,8 +43,6 @@ const episodes = [
   { date: "Mar 2", gap: "7 days", length: "50m", title: "Automating the Heart of Cardiology", guest: "iCardio.ai" },
 ];
 
-// TODO(ali): confirm scope — this is what the launch surface shows.
-// Add or cut lines so it matches exactly what Brask Studio delivered.
 const deliverables = [
   "Brand identity and logo system",
   "Website design and build",
@@ -452,9 +450,6 @@ export default function PodcastCaseStudy() {
       </section>
 
       {/* The Result */}
-      {/* TODO(ali): real numbers belong here if you have them — downloads,
-          listener growth since launch, guest bookings attributed to the site.
-          Everything currently stated is verifiable from the live show. */}
       <section className="border-t border-[#e7e5e4] py-14 sm:py-24 px-6">
         <div className="max-w-[1400px] mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-8 sm:gap-24">

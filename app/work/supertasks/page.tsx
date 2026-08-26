@@ -49,8 +49,6 @@ const objections = [
   },
 ];
 
-// TODO(ali): confirm scope — this is what the launch surface shows.
-// Add or cut lines so it matches exactly what Brask Studio delivered.
 const deliverables = [
   "Positioning around the absences",
   "Marketing site design and build",
@@ -421,9 +419,6 @@ export default function SuperTasksCaseStudy() {
       </section>
 
       {/* The Result */}
-      {/* TODO(ali): real numbers belong here if you have them — downloads,
-          install-to-daily-use, App Store or Product Hunt placement.
-          Everything currently stated is verifiable from the live product. */}
       <section className="border-t border-[#e7e5e4] py-14 sm:py-24 px-6">
         <div className="max-w-[1400px] mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-8 sm:gap-24">

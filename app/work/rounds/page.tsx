@@ -31,8 +31,6 @@ const palette = [
   { hex: "#E1E7F7", name: "Lavender", role: "Page ground" },
 ];
 
-// TODO(ali): confirm scope — this list is what the launch surface shows.
-// Add or cut lines so it matches exactly what Brask Studio delivered.
 const deliverables = [
   "Positioning and messaging for the launch",
   "Marketing site design and build",
@@ -400,9 +398,6 @@ export default function RoundsCaseStudy() {
       </section>
 
       {/* The Result */}
-      {/* TODO(ali): if you have launch numbers — downloads, signups, school
-          count at launch vs today, App Store rating — they belong here.
-          Everything currently stated is verifiable from the live product. */}
       <section className="border-t border-[#e7e5e4] py-14 sm:py-24 px-6">
         <div className="max-w-[1400px] mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-8 sm:gap-24">
