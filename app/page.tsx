@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { LAUNCHED } from "./config";
 import WaitlistForm from "./WaitlistForm";
 import ContactForm from "./ContactForm";
@@ -12,25 +12,31 @@ const projects = [
     name: "Rounds",
     description:
       "Clinical reasoning platform used by 40+ medical schools across the US. Built for the workflows real clinicians actually use.",
-    url: "https://getrounds.app",
+    url: "/work/rounds",
     label: "Healthcare SaaS",
     image: "/portfolio/rounds.jpeg",
+    color: "#1E3A5C",
+    internal: true,
   },
   {
     name: "Sitr",
     description:
       "Replaced manual spreadsheets with a real-time seating platform built for high-stakes medical school events at scale.",
-    url: "https://usesitr.com",
+    url: "/work/sitr",
     label: "Healthcare SaaS",
     image: "/portfolio/sitr.jpeg",
+    color: "#14403C",
+    internal: true,
   },
   {
     name: "Medical Innovation Podcast",
     description:
       "Built a brand and web presence that matches the credibility of the guests — physicians, founders, and researchers.",
-    url: "https://medicalinnovationpod.com/",
+    url: "/work/medical-innovation-podcast",
     label: "Media",
     image: "/portfolio/medicalinnovationpodcast.png",
+    color: "#452520",
+    internal: true,
   },
   {
     name: "MD+",
@@ -39,38 +45,49 @@ const projects = [
     url: "/work/mdplus",
     label: "Healthcare Community",
     image: "/portfolio/mdplus.png",
+    color: "#12331F",
     internal: true,
   },
   {
     name: "Byline",
     description:
       "Clean publishing platform for writers who want to own their audience — no algorithm, no middleman.",
-    url: "https://bylineblogs.com/",
+    url: "/work/byline",
     label: "SaaS",
     image: "/portfolio/byline.jpeg",
+    color: "#2B2521",
+    internal: true,
   },
   {
     name: "Supertasks",
     description:
       "Task management stripped to its core. Built for founders who need focus, not another feature list.",
-    url: "https://supertasks-app.vercel.app/",
+    url: "/work/supertasks",
     label: "Productivity",
     image: "/portfolio/Supertasks.png",
+    color: "#241B2B",
+    internal: true,
   },
 ];
 
 const steps = [
   {
     week: "Week 1",
-    description: "You send content. I build the architecture and design.",
+    title: "Positioning, then build",
+    description:
+      "First we settle what the site is actually saying and the one thing the homepage has to show. Then content comes in and I build.",
   },
   {
     week: "Week 2",
-    description: "We refine, test, and launch. Guaranteed.",
+    title: "Refine, test, launch",
+    description:
+      "We review together, make revisions, and go live. Guaranteed.",
   },
   {
     week: "Ongoing",
-    description: "Optional retainer for edits and updates.",
+    title: "Edits and updates",
+    description:
+      "Optional retainer if you want changes handled after launch.",
   },
 ];
 
@@ -80,20 +97,20 @@ const faqs = [
     a: "Content mostly. Copy, brand assets, photos. But if you don't have what you need, I can come shoot it — labor and equipment are on me. If you're in another city, I'd need travel covered. One thing to know: if we're shooting content together, the two-week timeline goes out the window. We'd set a new one.",
   },
   {
-    q: "What's included in the $3,500?",
-    a: "A website you're happy with. No page limits, no revision tally — we work until it's right. I can offer this because I'm selective about who I work with. I need clients who can tell me what they want and give me honest feedback. If that's you, it works exactly as advertised.",
+    q: "What's included in the price?",
+    a: "A website you're happy with. No page limits, no revision tally — inside the two-week window we work until it's right. I can offer that because I'm selective about who I work with and because we agree on what the site is saying before I build it. I need clients who can tell me what they want and give me honest feedback. If that's you, it works exactly as advertised. After launch, changes run through the retainer or a new scope.",
   },
   {
     q: "Two weeks — is that actually realistic?",
     a: "Yes, if you show up. The timeline depends on you getting content to me in week 1. If there are delays on your end, the timeline shifts. I'll tell you exactly what I need and when.",
   },
   {
-    q: "I'm not in healthcare. Can you still help?",
-    a: "Yes. Healthcare is where I have the deepest background, but the skills transfer. If you're in professional services, early-stage SaaS, or something adjacent, reach out and we'll figure out if there's a fit.",
+    q: "I'm not in medicine. Can you still help?",
+    a: "Yes. Medicine is where I have the deepest background, and it's most of who I work with — but the method isn't specific to it. Byline and SuperTasks in the work above are both outside healthcare. If you've built something and the site doesn't show it yet, reach out and we'll figure out if there's a fit.",
   },
   {
     q: "What happens after launch?",
-    a: "The site is yours. I can hand over the keys completely, or stay on with a retainer at $400/month for updates and edits. Most clients do a month or two while things settle, then drop off as needed.",
+    a: "The site is yours. I can hand over the keys completely, or stay on with a retainer at $600/month for updates and edits. Most clients do a month or two while things settle, then drop off as needed.",
   },
   {
     q: "How does payment work?",
@@ -108,33 +125,47 @@ type ProjectCardProps = {
 function ProjectCard({ project }: ProjectCardProps) {
   const inner = (
     <>
-      <div className="relative aspect-[16/9] overflow-hidden bg-[#f3f2f1]">
+      <div
+        className="relative aspect-[16/10] rounded-lg overflow-hidden bg-[#f3f2f1] ring-1 ring-black/[0.06]"
+      >
         <Image
           src={project.image}
           alt={project.name}
           fill
-          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-          sizes="(max-width: 640px) 100vw, 50vw"
+          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
+        {/* Brand-color wash on hover */}
+        <div
+          className="absolute inset-0 opacity-0 transition-opacity duration-400 ease-out group-hover:opacity-[0.92]"
+          style={{ backgroundColor: project.color }}
+        />
+        <div className="absolute inset-0 flex flex-col justify-end p-5 opacity-0 translate-y-2 transition-all duration-400 ease-out group-hover:opacity-100 group-hover:translate-y-0">
+          <p className="text-white text-xl sm:text-2xl font-bold tracking-tight leading-[1.15] pr-8">
+            {project.name}
+          </p>
+          <span className="mt-2 inline-flex items-center gap-1.5 text-white/70 text-[11px] uppercase tracking-[0.14em]">
+            View project <ArrowUpRight className="w-3 h-3" />
+          </span>
+        </div>
       </div>
-      <div className="px-4 py-3.5">
-        <div className="flex items-center justify-between mb-1.5">
+      <div className="px-1 pt-4">
+        <div className="flex items-center justify-between gap-3 mb-1.5">
           <p className="text-sm font-semibold text-[#111110]">{project.name}</p>
-          <span className="text-[11px] text-[#9ca3af] border border-[#e7e5e4] px-2 py-0.5 rounded-full whitespace-nowrap">
+          <span className="text-[11px] text-[#6b7280] bg-[#f0efed] px-2.5 py-1 rounded-full whitespace-nowrap">
             {project.label}
           </span>
         </div>
-        <p className="text-[13px] text-[#6b7280] leading-relaxed">{project.description}</p>
+        <p className="text-[13px] text-[#6b7280] leading-relaxed">
+          {project.description}
+        </p>
       </div>
     </>
   );
 
   if ("internal" in project && project.internal) {
     return (
-      <Link
-        href={project.url}
-        className="group block border border-[#e7e5e4] rounded-lg overflow-hidden hover:border-[#d1cfcd] transition-colors"
-      >
+      <Link href={project.url} className="group block">
         {inner}
       </Link>
     );
@@ -145,7 +176,7 @@ function ProjectCard({ project }: ProjectCardProps) {
       href={project.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block border border-[#e7e5e4] rounded-lg overflow-hidden hover:border-[#d1cfcd] transition-colors"
+      className="group block"
     >
       {inner}
     </a>
@@ -231,8 +262,8 @@ export default function Home() {
           Websites that make you look as good as you actually are.
         </h1>
         <p className="mt-6 sm:mt-8 text-base sm:text-lg text-[#6b7280] max-w-xl leading-relaxed font-light">
-          We build clean, fast marketing sites for healthcare companies and
-          early-stage startups. Two weeks, flat rate.
+          For doctors and med students building something outside the clinic —
+          an app, a platform, a community, a show. Two weeks, flat rate.
         </p>
         <a
           href="#contact"
@@ -249,7 +280,27 @@ export default function Home() {
           <p className="text-[11px] text-[#9ca3af] uppercase tracking-[0.18em] mb-8">
             work
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+          {/* Reach of the work itself — client-verifiable, no borrowed logos */}
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#e7e5e4] border border-[#e7e5e4] rounded-lg overflow-hidden mb-12">
+            {[
+              { v: "40+", l: "Medical schools using client work" },
+              { v: "5,000", l: "Members on a platform I rebuilt" },
+              { v: "1,000+", l: "Event attendees seated" },
+              { v: "33", l: "Episodes published on a site I built" },
+            ].map(({ v, l }) => (
+              <div key={l} className="bg-[#fafaf9] px-5 py-5">
+                <dt className="text-2xl font-bold tracking-tight text-[#111110] tabular-nums">
+                  {v}
+                </dt>
+                <dd className="text-[11px] text-[#6b7280] leading-snug mt-1.5">
+                  {l}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
             {projects.map((project) => (
               <ProjectCard key={project.name} project={project} />
             ))}
@@ -266,48 +317,96 @@ export default function Home() {
           <p className="text-[11px] text-[#9ca3af] uppercase tracking-[0.18em] mb-10">
             how it works
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-12">
             {steps.map((step, i) => (
-              <div key={step.week}>
-                <div className="flex items-center gap-3 mb-3">
+              <div key={step.week} className="border-t border-[#e7e5e4] pt-5">
+                <div className="flex items-center gap-2.5 mb-3">
                   <span
                     className="w-5 h-5 rounded-full text-white text-[10px] flex items-center justify-center font-semibold flex-shrink-0"
                     style={{ backgroundColor: NAVY }}
                   >
                     {i + 1}
                   </span>
-                  <span
-                    className="text-xs font-semibold tracking-wide"
-                    style={{ color: NAVY }}
-                  >
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-[#9ca3af]">
                     {step.week}
                   </span>
                 </div>
+                <p
+                  className="text-base font-semibold tracking-tight mb-2"
+                  style={{ color: NAVY }}
+                >
+                  {step.title}
+                </p>
                 <p className="text-[#374151] leading-relaxed text-sm">
                   {step.description}
                 </p>
               </div>
             ))}
           </div>
-          <p className="text-xs text-[#6b7280] border-t border-[#e7e5e4] pt-6 leading-relaxed">
-            No hidden fees. Scope is set before we start. There&apos;s a real
-            launch date you can plan around.
-          </p>
 
-          {/* Pricing — folded in */}
-          <div className="mt-12 pt-12 border-t border-[#e7e5e4] grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-16 items-start">
-            <div>
-              <p className="text-[11px] text-[#9ca3af] uppercase tracking-[0.18em] mb-5">
-                pricing
-              </p>
-              <p className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111110]">
-                Projects start at $3,500.
-              </p>
+          {/* Pricing */}
+          <div className="mt-14 rounded-lg bg-[#f2f1ef] p-8 sm:p-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-16 items-start">
+              <div>
+                <p className="text-[11px] text-[#9ca3af] uppercase tracking-[0.18em] mb-5">
+                  pricing
+                </p>
+                <p className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111110] mb-4">
+                  Every project starts with positioning.
+                </p>
+                <p className="text-[#374151] leading-relaxed font-light">
+                  Before anything gets designed, we work out who it&apos;s for,
+                  what it&apos;s saying, and the one thing the homepage has to
+                  show. That work is the difference between a site that looks
+                  fine and a site that does something.
+                </p>
+              </div>
+              <div className="sm:pt-9">
+                <dl className="divide-y divide-[#e4e2df]">
+                  {[
+                    {
+                      t: "Positioning sprint",
+                      p: "$2,000",
+                      d: "One week. Messaging, page structure, and the one thing your homepage has to show. Credited toward the build.",
+                    },
+                    {
+                      t: "Build",
+                      p: "From $6,000",
+                      d: "Two weeks from kickoff to launch, quoted from what the positioning turns up. No tiers, no packages.",
+                    },
+                    {
+                      t: "Brand and platform",
+                      p: "From $12,000",
+                      d: "Identity, site, and the infrastructure behind it — for organizations, not just landing pages.",
+                    },
+                    {
+                      t: "Retainer",
+                      p: "$600/month",
+                      d: "Optional after launch, for edits and updates. Rush delivery adds 40%.",
+                    },
+                  ].map(({ t, p, d }) => (
+                    <div key={t} className="py-4 first:pt-0 last:pb-0">
+                      <div className="flex items-baseline justify-between gap-4 mb-1">
+                        <span className="text-sm font-semibold text-[#111110]">
+                          {t}
+                        </span>
+                        <span className="text-sm font-semibold text-[#111110] tabular-nums whitespace-nowrap">
+                          {p}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#6b7280] leading-relaxed">
+                        {d}
+                      </p>
+                    </div>
+                  ))}
+                </dl>
+                <p className="text-xs text-[#6b7280] leading-relaxed mt-5 pt-5 border-t border-[#e4e2df]">
+                  No hidden fees. Scope and price are set before we start, and
+                  there&apos;s a real launch date you can plan around. Not ready
+                  for a build? A written teardown of your current page is $500.
+                </p>
+              </div>
             </div>
-            <p className="text-[#374151] leading-relaxed sm:pt-9 font-light">
-              Retainers from $400/month. Rush delivery available. One price,
-              one scope, two weeks from kickoff to launch. No tiers.
-            </p>
           </div>
         </div>
       </section>
@@ -405,8 +504,9 @@ export default function Home() {
                 contact
               </p>
               <p className="text-xl sm:text-2xl font-bold tracking-tight mb-6 text-[#111110] leading-snug">
-                Building something in healthcare, or just need to ship in two
-                weeks? Get in touch.
+                Building something and the site doesn&apos;t show it yet? Tell
+                me about it — or ask for fifteen minutes and we&apos;ll talk it
+                through.
               </p>
               <p className="text-[#6b7280] text-sm leading-relaxed">
                 Or email directly:
