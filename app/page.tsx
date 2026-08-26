@@ -52,19 +52,21 @@ const projects = [
     name: "Byline",
     description:
       "Clean publishing platform for writers who want to own their audience — no algorithm, no middleman.",
-    url: "https://bylineblogs.com/",
+    url: "/work/byline",
     label: "SaaS",
     image: "/portfolio/byline.jpeg",
     color: "#2B2521",
+    internal: true,
   },
   {
     name: "Supertasks",
     description:
       "Task management stripped to its core. Built for founders who need focus, not another feature list.",
-    url: "https://supertasks-app.vercel.app/",
+    url: "/work/supertasks",
     label: "Productivity",
     image: "/portfolio/Supertasks.png",
     color: "#241B2B",
+    internal: true,
   },
 ];
 
