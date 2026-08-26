@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { LAUNCHED } from "./config";
 import WaitlistForm from "./WaitlistForm";
 import ContactForm from "./ContactForm";
@@ -115,20 +115,28 @@ function ProjectCard({ project }: ProjectCardProps) {
   const inner = (
     <>
       <div
-        className="relative aspect-[16/10] rounded-lg overflow-hidden"
-        style={{ backgroundColor: project.color }}
+        className="relative aspect-[16/10] rounded-lg overflow-hidden bg-[#f3f2f1] ring-1 ring-black/[0.06]"
       >
         <Image
           src={project.image}
           alt={project.name}
           fill
-          className="object-cover object-top opacity-0 scale-[1.02] transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-100"
+          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-        <p className="absolute bottom-0 left-0 right-0 p-5 pr-10 text-white text-xl sm:text-2xl font-bold tracking-tight leading-[1.15]">
-          {project.name}
-        </p>
+        {/* Brand-color wash on hover */}
+        <div
+          className="absolute inset-0 opacity-0 transition-opacity duration-400 ease-out group-hover:opacity-[0.92]"
+          style={{ backgroundColor: project.color }}
+        />
+        <div className="absolute inset-0 flex flex-col justify-end p-5 opacity-0 translate-y-2 transition-all duration-400 ease-out group-hover:opacity-100 group-hover:translate-y-0">
+          <p className="text-white text-xl sm:text-2xl font-bold tracking-tight leading-[1.15] pr-8">
+            {project.name}
+          </p>
+          <span className="mt-2 inline-flex items-center gap-1.5 text-white/70 text-[11px] uppercase tracking-[0.14em]">
+            View project <ArrowUpRight className="w-3 h-3" />
+          </span>
+        </div>
       </div>
       <div className="px-1 pt-4">
         <div className="flex items-center justify-between gap-3 mb-1.5">
