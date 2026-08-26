@@ -22,10 +22,11 @@ const projects = [
     name: "Sitr",
     description:
       "Replaced manual spreadsheets with a real-time seating platform built for high-stakes medical school events at scale.",
-    url: "https://usesitr.com",
+    url: "/work/sitr",
     label: "Healthcare SaaS",
     image: "/portfolio/sitr.jpeg",
     color: "#14403C",
+    internal: true,
   },
   {
     name: "Medical Innovation Podcast",
