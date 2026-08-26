@@ -32,10 +32,11 @@ const projects = [
     name: "Medical Innovation Podcast",
     description:
       "Built a brand and web presence that matches the credibility of the guests — physicians, founders, and researchers.",
-    url: "https://medicalinnovationpod.com/",
+    url: "/work/medical-innovation-podcast",
     label: "Media",
     image: "/portfolio/medicalinnovationpodcast.png",
     color: "#452520",
+    internal: true,
   },
   {
     name: "MD+",

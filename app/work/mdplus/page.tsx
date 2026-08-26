@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import BeforeAfter from "./BeforeAfter";
 
 export const metadata: Metadata = {
   title: "MD+ — Case Study | Brask Studio",
@@ -36,6 +36,19 @@ const pillars = [
     description:
       "Formal institutional programs — the Catalyst program and Datathon — that give members real credentials and real weight.",
   },
+];
+
+/**
+ * Sampled from the rebuilt site. The old site had no system to speak of —
+ * this is the one that replaced it.
+ */
+const palette = [
+  { hex: "#25254B", name: "Ink navy", role: "Headlines, wordmark" },
+  { hex: "#176A9F", name: "MD+ blue", role: "Links, primary action" },
+  { hex: "#FFCB21", name: "Signal yellow", role: "The plus, emphasis" },
+  { hex: "#FEF9EC", name: "Cream", role: "Hero ground" },
+  { hex: "#494950", name: "Slate", role: "Body copy" },
+  { hex: "#0F0F22", name: "Night", role: "Section breaks" },
 ];
 
 const deliverables = [
@@ -205,7 +218,9 @@ export default function MDPlusCaseStudy() {
             The Framework
           </p>
           <p className="text-base text-[#6b7280] max-w-xl mb-12 leading-relaxed font-light">
-            This became the navigation bar. Once the structure was right, everything else followed.
+            These three became the spine of the site — what MD+ offers, in the
+            order it matters. Once the structure was right, everything else
+            followed.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-[#e7e5e4] border border-[#e7e5e4] rounded-lg overflow-hidden">
             {pillars.map((pillar) => (
@@ -231,35 +246,25 @@ export default function MDPlusCaseStudy() {
           <p className="text-[11px] text-[#9ca3af] uppercase tracking-[0.18em] mb-10">
             Before & After
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <div className="relative w-full rounded-lg overflow-hidden border border-[#e7e5e4] bg-[#f3f2f1]">
-                <Image
-                  src="/case-studies/mdplus/before.png"
-                  alt="MD+ website before redesign"
-                  width={700}
-                  height={394}
-                  className="w-full h-auto"
-                  priority
-                />
-              </div>
-              <p className="text-[11px] text-[#9ca3af] mt-3 tracking-wide">
-                Before — Squarespace site built at founding
+          <div className="grid grid-cols-1 sm:grid-cols-[1fr_300px] gap-10 sm:gap-16 items-start">
+            <BeforeAfter />
+            <div className="sm:pt-2">
+              <p className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111110] leading-snug mb-6">
+                Same organization. Two very different arguments.
               </p>
-            </div>
-            <div>
-              <div className="relative w-full rounded-lg overflow-hidden border border-[#e7e5e4] bg-[#f3f2f1]">
-                <Image
-                  src="/case-studies/mdplus/after.png"
-                  alt="MD+ website after redesign"
-                  width={700}
-                  height={394}
-                  className="w-full h-auto"
-                />
+              <div className="space-y-4 text-sm text-[#6b7280] leading-relaxed">
+                <p>
+                  The old homepage led with a mission statement and a stock
+                  gesture toward community. Warm, but it could have been any
+                  student club.
+                </p>
+                <p>
+                  The rebuild leads with who it is for and what they get —
+                  physicians and med students building in tech, data, AI —
+                  and puts the proof directly underneath: member institutions,
+                  named backers, and the size of the community.
+                </p>
               </div>
-              <p className="text-[11px] text-[#9ca3af] mt-3 tracking-wide">
-                After — rebuilt in two weeks by Brask Studio
-              </p>
             </div>
           </div>
         </div>
@@ -334,6 +339,88 @@ export default function MDPlusCaseStudy() {
                   + more counting
                 </span>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The System */}
+      <section className="border-t border-[#e7e5e4] py-14 sm:py-24 px-6">
+        <div className="max-w-[1400px] mx-auto">
+          <p className="text-[11px] text-[#9ca3af] uppercase tracking-[0.18em] mb-10">
+            The System
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-[1fr_360px] gap-10 sm:gap-20 items-start">
+            <div>
+              <p className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111110] leading-snug mb-8 max-w-lg">
+                A brand kit is a set of decisions, not a set of swatches.
+              </p>
+              <div className="space-y-5 text-[#374151] leading-relaxed text-base font-light max-w-xl mb-10">
+                <p>
+                  The old site had no system — colors arrived as they were
+                  needed. The rebuild starts from a fixed palette where every
+                  value has a job, which is what lets a volunteer-run
+                  organization keep the site consistent after handover.
+                </p>
+                <p>
+                  Ink navy carries the wordmark and every headline. One blue
+                  means &ldquo;this is an action.&rdquo; The yellow is rationed
+                  to the plus itself and the occasional underline — an accent
+                  that only works because it is almost never used.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-[#e7e5e4] border border-[#e7e5e4] rounded-lg overflow-hidden">
+                {palette.map(({ hex, name, role }) => (
+                  <div key={hex} className="bg-[#fafaf9] p-4">
+                    <div
+                      className="h-12 rounded-md mb-3 ring-1 ring-black/[0.06]"
+                      style={{ backgroundColor: hex }}
+                    />
+                    <p className="text-xs font-semibold text-[#111110]">
+                      {name}
+                    </p>
+                    <p className="text-[11px] text-[#9ca3af] font-mono mt-0.5">
+                      {hex}
+                    </p>
+                    <p className="text-[11px] text-[#6b7280] mt-1.5 leading-snug">
+                      {role}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-[#e7e5e4] bg-white p-6">
+              <p className="text-[11px] uppercase tracking-[0.14em] text-[#9ca3af] mb-5">
+                Handover
+              </p>
+              {/* TODO(ali): confirm these four — they follow from the brand kit
+                  and CMS listed above, but trim anything that wasn't delivered. */}
+              <ul className="space-y-3.5">
+                {[
+                  "Logo system with usage rules",
+                  "Type scale for headings and body",
+                  "Component patterns for new pages",
+                  "CMS so the team publishes without a developer",
+                ].map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-sm text-[#374151] leading-relaxed"
+                  >
+                    <span
+                      className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
+                      style={{ backgroundColor: NAVY }}
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-[11px] text-[#9ca3af] leading-relaxed mt-5 pt-5 border-t border-[#f0efed]">
+                The organization is volunteer-run and leadership changes.
+                Anything that needs a designer to stay correct doesn&apos;t
+                survive that.
+              </p>
             </div>
           </div>
         </div>
