@@ -428,7 +428,7 @@ export default function Home() {
               </p>
               <div className="max-w-2xl space-y-5">
                 <p className="text-[#374151] leading-relaxed text-base sm:text-lg font-light">
-                  I&apos;m Ali. MS3 at UConn, and I&apos;ve been building on
+                  I&apos;m Ali. I&apos;ve been building on
                   the web for years. I care maybe too much about pages loading
                   fast and designs looking right. I keep my client list small so
                   I can stay focused.
