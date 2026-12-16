@@ -434,8 +434,7 @@ export default function Home() {
                   I can stay focused.
                 </p>
                 <p className="text-[#374151] leading-relaxed text-base sm:text-lg font-light">
-                  The medical school thing isn&apos;t just for healthcare
-                  clients. It also means I&apos;m the kind of person you
+                  I&apos;m the kind of person you
                   won&apos;t have to explain yourself to twice. If you&apos;ve
                   ever hired someone and spent half the project re-explaining
                   your own business to the person you&apos;re paying,
